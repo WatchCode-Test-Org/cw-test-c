@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(cw_test_c C CXX)
+find_package(OpenSSL REQUIRED)
+add_library(crypto_use src/crypto_use.c)
+target_link_libraries(crypto_use OpenSSL::Crypto)
+add_executable(vulnerable src/main.c)
+add_executable(vulnerable_cpp src/session.cpp)

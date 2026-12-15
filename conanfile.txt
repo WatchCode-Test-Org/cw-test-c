@@ -1,0 +1,9 @@
+[requires]
+openssl/1.1.1k
+zlib/1.2.11
+expat/2.4.1
+libcurl/7.80.0
+
+[generators]
+CMakeDeps
+CMakeToolchain
