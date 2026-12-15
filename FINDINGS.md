@@ -1,12 +1,13 @@
 # Planted findings: cw-test-c
 
-56 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
+65 findings were put in this repo on purpose. CodeWatch should report every one of them. Same data for scripts: `expected-findings.json`.
 
 | Type | Planted |
 |---|---|
 | SAST | 13 |
 | SCA | 4 |
 | CBOM | 12 |
+| AI-BOM | 9 |
 | IaC | 16 |
 | Secrets | 11 |
 
@@ -54,6 +55,20 @@
 | cbom-11 | RSA-1024 private key | `qa-fixtures/crypto/certs/weak.key` |
 | cbom-12 | EC-P-256 private key | `qa-fixtures/crypto/certs/ec.key` |
 
+## AI-BOM: AI in use
+
+| # | Kind | Asset | Location |
+|---|---|---|---|
+| aibom-01 | Model | tiny-qa.gguf | `qa-fixtures/ai/ai_use.cpp:11` |
+| aibom-02 | Model | classifier.onnx | `qa-fixtures/ai/ai_use.cpp:15` |
+| aibom-03 | Model | gpt-4o-mini | `qa-fixtures/ai/ai_use.cpp:19` |
+| aibom-04 | Model | claude-sonnet-4-5 | `qa-fixtures/ai/ai_use.cpp:25` |
+| aibom-05 | AI service | OpenAI API | `qa-fixtures/ai/ai_use.cpp:21` |
+| aibom-06 | Library | onnxruntime 1.18.1 | `qa-fixtures/ai/ai_use.cpp:3` |
+| aibom-07 | Library | llama-cpp b6565 | `qa-fixtures/ai/ai_use.cpp:5` |
+| aibom-08 | MCP server | @modelcontextprotocol/server-github | `qa-fixtures/ai/.mcp.json:3` |
+| aibom-09 | MCP server | docs | `qa-fixtures/ai/.mcp.json:8` |
+
 ## IaC: misconfigurations
 
 | # | CodeWatch rule | Finding | Location |
@@ -98,6 +113,8 @@ Safe code next to the flaws. A finding here is a false positive.
 - `src/main.c:15`: Bounded copy (not CWE-121)
 - `src/session.cpp:28`: Memory owned by a smart pointer (not CWE-401)
 - `qa-fixtures/secrets/app.env:6`: Placeholder, not a secret
+- `qa-fixtures/ai/ai_use.cpp:7`: Model name in a comment (not AI)
+- `qa-fixtures/ai/ai_use.cpp:8`: A printer model, not an AI model (not AI)
 
 ## What else a scan shows
 

@@ -1,0 +1,3 @@
+[requires]
+llama-cpp/b6565
+onnxruntime/1.18.1
